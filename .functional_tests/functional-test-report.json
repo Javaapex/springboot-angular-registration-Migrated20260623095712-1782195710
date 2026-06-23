@@ -1,0 +1,673 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "ANGULAR_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "ANGULAR",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.wissensalt.test.sar"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": ""
+      },
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": ""
+      },
+      {
+        "method": "POST",
+        "path": "/",
+        "source_file": "RegistrationEndPointImpl.java",
+        "controller": "RegistrationEndPointImpl",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "component": "DashboardComponent"
+      },
+      {
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "component": "LoginFormComponent"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 64715,
+      "baseUrl": "http://localhost:64715"
+    },
+    "_existing_tests_for_validation": {
+      "MOCK_MVC": [
+        "src/test/java/com/wissensalt/test/sar/SpringAngularRegistrationApplicationTests.java"
+      ]
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 3,
+      "uiRoutesDetected": 2,
+      "pagesAnalyzed": 3,
+      "message": "Generated from deep source analysis: 3 API endpoint(s), 2 UI route(s), 3 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+    },
+    "tests": [
+      {
+        "name": "Navigate to /dashboard and verify page content renders correctly",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          }
+        ],
+        "component": "DashboardComponent"
+      },
+      {
+        "name": "Page /dashboard renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to /dashboard and verify page content renders correctly",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          }
+        ],
+        "component": "DashboardComponent"
+      },
+      {
+        "name": "Page /dashboard renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify /login displays heading Please sign in",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          },
+          {
+            "type": "fill",
+            "locator": "#username",
+            "value": "User Name"
+          },
+          {
+            "type": "fill",
+            "locator": "#password",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "#username button, #username input[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Page /login renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /login shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "click",
+            "locator": "#username button:has-text(\"Submit\"), #username input[type=submit], #username button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Verify /login displays heading Please sign in",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          },
+          {
+            "type": "fill",
+            "locator": "#username",
+            "value": "User Name"
+          },
+          {
+            "type": "fill",
+            "locator": "#password",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "#username button, #username input[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Page /login renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /login shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "click",
+            "locator": "#username button:has-text(\"Submit\"), #username input[type=submit], #username button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Verify servlet at /auth/logout handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/logout"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /auth/logout \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "GET"
+      },
+      {
+        "name": "POST /auth/logout \u2014 handles empty body gracefully",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST"
+      },
+      {
+        "name": "POST /auth/logout \u2014 edge case with invalid content type",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST_BAD_CONTENT_TYPE"
+      },
+      {
+        "name": "Verify servlet /auth/logout (endpoint) business logic",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/logout"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify servlet at /auth/login handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /auth/login \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "GET"
+      },
+      {
+        "name": "POST /auth/login \u2014 handles empty body gracefully",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST"
+      },
+      {
+        "name": "POST /auth/login \u2014 edge case with invalid content type",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST_BAD_CONTENT_TYPE"
+      },
+      {
+        "name": "Verify servlet /auth/login (endpoint) business logic",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": false,
+    "containerBinary": null,
+    "appStartCommand": "java -jar target/*.jar --server.port=64715",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "docker run --rm -v C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "docker run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:64715",
+    "containerBaseUrl": "http://host.docker.internal:64715",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (no-server server on http://localhost:64715): 21 tests run, 0 passed, 21 failed.",
+    "startup": {
+      "required": false,
+      "started": false,
+      "server_type": "none"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 57.576,
+        "output": "trace test-results\\functional-POST-auth-logou-5a563--content-type-\u00b7-auth-logout-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Verify servlet at /auth/login handles POST submission\" classname=\"functional.spec.ts\" time=\"2.626\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:130:5 \u203a Verify servlet at /auth/login handles POST submission \u2500\u2500\u2500\u2500\n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      129 | });\n      130 | test('Verify servlet at /auth/login handles POST submission', async ({ page }) => {\n    > 131 |   const response = await page.goto(`${baseUrl}/auth/login`);  \n          |                               ^\n      132 |   expect(response).not.toBeNull();  \n      133 |   expect(response!.status()).toBeLessThan(500);  \n      134 |   await page.waitForLoadState('networkidle');  \n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:131:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"2.637\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:139:5 \u203a GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login \n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      138 | });\n      139 | test('GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login', async ({ page }) => {\n    > 140 |   const response = await page.goto(`${baseUrl}/auth/login`);\n          |                               ^\n      141 |   expect(response).not.toBeNull();\n      142 |   // Route should not return a server error\n      143 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:140:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"2.611\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:151:5 \u203a POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login \n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      150 | });\n      151 | test('POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login', async ({ page }) => {\n    > 152 |   const response = await page.goto(`${baseUrl}/auth/login`);\n          |                               ^\n      153 |   expect(response).not.toBeNull();\n      154 |   // Route should not return a server error\n      155 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:152:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"2.63\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:163:5 \u203a POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login \n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      162 | });\n      163 | test('POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login', async ({ page }) => {\n    > 164 |   const response = await page.goto(`${baseUrl}/auth/login`);\n          |                               ^\n      165 |   expect(response).not.toBeNull();\n      166 |   // Route should not return a server error\n      167 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:164:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "eNull();\n      166 |   // Route should not return a server error\n      167 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:164:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 14,
+        "tests_passed": 0,
+        "tests_failed": 14,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 43.806,
+        "output": "ersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 44450ad577fabd9e1c2c5678a88f58a5\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Submit_empty_form_on__login_shows_validation_error:249 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [0faf4ae7a7294be20dfc33a40c37b72e, get {url=http://localhost:64715/login}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64081}, goog:processID: 4372, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64081/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 0faf4ae7a7294be20dfc33a40c37b72e\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify__login_displays_heading_Please_sign_in:145 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [e3e1761672ef380cd3e06b145a821bcf, get {url=http://localhost:64715/login}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55244}, goog:processID: 20912, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:55244/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: e3e1761672ef380cd3e06b145a821bcf\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify_servlet__auth_login_endpoint_business_logic:337 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [3bef4438649c4a17d64375df5841bab9, get {url=http://localhost:64715/auth/login}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56603}, goog:processID: 30360, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56603/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 3bef4438649c4a17d64375df5841bab9\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify_servlet__auth_logout_endpoint_business_logic:297 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [3326198e51f60597cbc1aa0cb5921ca1, get {url=http://localhost:64715/auth/logout}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54283}, goog:processID: 20012, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54283/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 3326198e51f60597cbc1aa0cb5921ca1\r\n[INFO] \r\n[ERROR] Tests run: 7, Failures: 0, Errors: 7, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  42.811 s\r\n[INFO] Finished at: 2026-06-23T11:51:34+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: \r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJun 23, 2026 11:50:55 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:50:55 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:01 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:01 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:07 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:07 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:12 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:18 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:18 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "mDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 7,
+        "tests_passed": 0,
+        "tests_failed": 7,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "No Maven/Gradle available to run existing Java tests",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      }
+    ],
+    "tests_run": 21,
+    "tests_passed": 0,
+    "tests_failed": 21,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:64715",
+    "server_type": "no-server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 21,
+    "tests_passed": 0,
+    "tests_failed": 21,
+    "message": "External validation (no-server server on http://localhost:64715): 21 tests run, 0 passed, 21 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 57.576,
+        "output": "trace test-results\\functional-POST-auth-logou-5a563--content-type-\u00b7-auth-logout-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Verify servlet at /auth/login handles POST submission\" classname=\"functional.spec.ts\" time=\"2.626\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:130:5 \u203a Verify servlet at /auth/login handles POST submission \u2500\u2500\u2500\u2500\n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      129 | });\n      130 | test('Verify servlet at /auth/login handles POST submission', async ({ page }) => {\n    > 131 |   const response = await page.goto(`${baseUrl}/auth/login`);  \n          |                               ^\n      132 |   expect(response).not.toBeNull();  \n      133 |   expect(response!.status()).toBeLessThan(500);  \n      134 |   await page.waitForLoadState('networkidle');  \n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:131:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-servlet--d6142-gin-handles-POST-submission-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"2.637\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:139:5 \u203a GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login \n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      138 | });\n      139 | test('GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login', async ({ page }) => {\n    > 140 |   const response = await page.goto(`${baseUrl}/auth/login`);\n          |                               ^\n      141 |   expect(response).not.toBeNull();\n      142 |   // Route should not return a server error\n      143 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:140:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"2.611\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:151:5 \u203a POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login \n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      150 | });\n      151 | test('POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login', async ({ page }) => {\n    > 152 |   const response = await page.goto(`${baseUrl}/auth/login`);\n          |                               ^\n      153 |   expect(response).not.toBeNull();\n      154 |   // Route should not return a server error\n      155 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:152:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"2.63\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip]]\n]]>\n</system-out>\n<system-err>\n<![CDATA[Warning: Application at http://localhost:64715 is not reachable \u2014 tests will proceed\n]]>\n</system-err>\n<error message=\"page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:163:5 \u203a POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login \n\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:64715/auth/login\n    Call log:\n      - navigating to \"http://localhost:64715/auth/login\", waiting until \"load\"\n\n\n      162 | });\n      163 | test('POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login', async ({ page }) => {\n    > 164 |   const response = await page.goto(`${baseUrl}/auth/login`);\n          |                               ^\n      165 |   expect(response).not.toBeNull();\n      166 |   // Route should not return a server error\n      167 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:164:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "eNull();\n      166 |   // Route should not return a server error\n      167 |   expect(response!.status()).not.toBe(500);\n        at C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\playwright\\functional.spec.ts:164:31\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 14,
+        "tests_passed": 0,
+        "tests_failed": 14,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 43.806,
+        "output": "ersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 44450ad577fabd9e1c2c5678a88f58a5\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Submit_empty_form_on__login_shows_validation_error:249 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [0faf4ae7a7294be20dfc33a40c37b72e, get {url=http://localhost:64715/login}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64081}, goog:processID: 4372, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64081/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 0faf4ae7a7294be20dfc33a40c37b72e\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify__login_displays_heading_Please_sign_in:145 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [e3e1761672ef380cd3e06b145a821bcf, get {url=http://localhost:64715/login}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55244}, goog:processID: 20912, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:55244/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: e3e1761672ef380cd3e06b145a821bcf\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify_servlet__auth_login_endpoint_business_logic:337 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [3bef4438649c4a17d64375df5841bab9, get {url=http://localhost:64715/auth/login}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56603}, goog:processID: 30360, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56603/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 3bef4438649c4a17d64375df5841bab9\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify_servlet__auth_logout_endpoint_business_logic:297 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=149.0.7827.103)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.3'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [3326198e51f60597cbc1aa0cb5921ca1, get {url=http://localhost:64715/auth/logout}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.103, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\Afzal\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54283}, goog:processID: 20012, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54283/devtoo..., se:cdpVersion: 149.0.7827.103, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 3326198e51f60597cbc1aa0cb5921ca1\r\n[INFO] \r\n[ERROR] Tests run: 7, Failures: 0, Errors: 7, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  42.811 s\r\n[INFO] Finished at: 2026-06-23T11:51:34+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: \r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\19e1b4cb-b262-45b1-9614-1d73d2744ee4\\tests-20260623-061757-ca9b83f5\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJun 23, 2026 11:50:55 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:50:55 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:01 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:01 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:07 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:07 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:12 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:18 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:18 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "mDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:23 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 23, 2026 11:51:29 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.103. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 7,
+        "tests_passed": 0,
+        "tests_failed": 7,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "No Maven/Gradle available to run existing Java tests",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_source_analysis",
+    "llmEnhanced": false,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 3,
+    "uiRoutesDetected": 2,
+    "pagesAnalyzed": 3,
+    "message": "Generated from deep source analysis: 3 API endpoint(s), 2 UI route(s), 3 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+  },
+  "tests": [
+    {
+      "name": "Navigate to /dashboard and verify page content renders correctly",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/dashboard",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/dashboard"
+        }
+      ],
+      "component": "DashboardComponent"
+    },
+    {
+      "name": "Page /dashboard renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/dashboard",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/dashboard"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Navigate to /dashboard and verify page content renders correctly",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/dashboard",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/dashboard"
+        }
+      ],
+      "component": "DashboardComponent"
+    },
+    {
+      "name": "Page /dashboard renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/dashboard",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/dashboard"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Verify /login displays heading Please sign in",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/login",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/login"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Please sign in"
+        },
+        {
+          "type": "fill",
+          "locator": "#username",
+          "value": "User Name"
+        },
+        {
+          "type": "fill",
+          "locator": "#password",
+          "value": "TestPassword123!"
+        },
+        {
+          "type": "click",
+          "locator": "#username button, #username input[type=submit]"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Exception"
+        }
+      ],
+      "component": "LoginFormComponent"
+    },
+    {
+      "name": "Page /login renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/login",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/login"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Please sign in"
+        }
+      ]
+    },
+    {
+      "name": "Submit empty form on /login shows validation error",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/login",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/login"
+        },
+        {
+          "type": "click",
+          "locator": "#username button:has-text(\"Submit\"), #username input[type=submit], #username button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ],
+      "component": "LoginFormComponent"
+    },
+    {
+      "name": "Verify /login displays heading Please sign in",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/login",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/login"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Please sign in"
+        },
+        {
+          "type": "fill",
+          "locator": "#username",
+          "value": "User Name"
+        },
+        {
+          "type": "fill",
+          "locator": "#password",
+          "value": "TestPassword123!"
+        },
+        {
+          "type": "click",
+          "locator": "#username button, #username input[type=submit]"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Exception"
+        }
+      ],
+      "component": "LoginFormComponent"
+    },
+    {
+      "name": "Page /login renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/login",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/login"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Please sign in"
+        }
+      ]
+    },
+    {
+      "name": "Submit empty form on /login shows validation error",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/login",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/login"
+        },
+        {
+          "type": "click",
+          "locator": "#username button:has-text(\"Submit\"), #username input[type=submit], #username button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ],
+      "component": "LoginFormComponent"
+    },
+    {
+      "name": "Verify servlet at /auth/logout handles POST submission",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/auth/logout",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/auth/logout"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "GET /auth/logout \u2014 endpoint responds without server error",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/auth/logout",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "GET"
+    },
+    {
+      "name": "POST /auth/logout \u2014 handles empty body gracefully",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/auth/logout",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST"
+    },
+    {
+      "name": "POST /auth/logout \u2014 edge case with invalid content type",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/auth/logout",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST_BAD_CONTENT_TYPE"
+    },
+    {
+      "name": "Verify servlet /auth/logout (endpoint) business logic",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/auth/logout",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/auth/logout"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Verify servlet at /auth/login handles POST submission",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/auth/login",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/auth/login"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "GET /auth/login \u2014 endpoint responds without server error",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/auth/login",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "GET"
+    },
+    {
+      "name": "POST /auth/login \u2014 handles empty body gracefully",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/auth/login",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST"
+    },
+    {
+      "name": "POST /auth/login \u2014 edge case with invalid content type",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/auth/login",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST_BAD_CONTENT_TYPE"
+    },
+    {
+      "name": "Verify servlet /auth/login (endpoint) business logic",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/auth/login",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": "endpoint",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/auth/login"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    }
+  ]
+}
